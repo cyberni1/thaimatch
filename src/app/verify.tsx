@@ -32,8 +32,8 @@ export default function Verify() {
       const path = await uploadImage('selfies', session.user.id, pic.uri);
       const { error } = await supabase.from('verifications').insert({ user_id: session.user.id, pose: String(pose), selfie_path: path });
       if (error) throw error;
-      // automatic check runs server-side when available
-      supabase.functions.invoke('verify-selfie', { body: { path } }).catch(() => {});
+      // automatic check; without it the selfie waits for manual review
+      await supabase.functions.invoke('verify-selfie', { body: {} }).catch(() => null);
       await reload();
       setDone(true);
     } catch (e) {
