@@ -77,7 +77,7 @@ export default function Chat() {
 
   const send = async () => {
     const body = text.trim();
-    if (!body || !id || !me || !verified) return;
+    if (!body || !id || !me) return;
     setText('');
     const { data, error } = await supabase.from('messages').insert({ match_id: id, sender: me, body, lang }).select().single();
     if (error) { setText(body); Alert.alert(t.errGeneric); return; }
@@ -189,19 +189,18 @@ export default function Chat() {
             );
           }}
         />
-        {verified ? (
-          <View style={s.bar}>
-            <TextInput style={s.input} value={text} onChangeText={setText} placeholder={t.msgPh} multiline maxLength={2000} />
-            <Pressable style={[s.send, !text.trim() && { opacity: 0.4 }]} disabled={!text.trim()} onPress={send}>
-              <Text style={s.sendT}>➤</Text>
-            </Pressable>
-          </View>
-        ) : (
+        {!verified ? (
           <Pressable style={s.lock} onPress={() => router.push('/verify')}>
-            <Text style={s.lockT}>🔒 {t.lock}</Text>
+            <Text style={s.lockT}>☑️ {t.lock}</Text>
             <Text style={s.lockB}>{t.verifyNow} ›</Text>
           </Pressable>
-        )}
+        ) : null}
+        <View style={s.bar}>
+          <TextInput style={s.input} value={text} onChangeText={setText} placeholder={t.msgPh} multiline maxLength={2000} />
+          <Pressable style={[s.send, !text.trim() && { opacity: 0.4 }]} disabled={!text.trim()} onPress={send}>
+            <Text style={s.sendT}>➤</Text>
+          </Pressable>
+        </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -233,7 +232,7 @@ const s = StyleSheet.create({
   input: { flex: 1, maxHeight: 120, minHeight: 42, borderRadius: 21, backgroundColor: C.cream, paddingHorizontal: S.lg, paddingTop: 11, paddingBottom: 11, fontSize: 16, color: C.ink },
   send: { width: 42, height: 42, borderRadius: 21, backgroundColor: C.red, alignItems: 'center', justifyContent: 'center' },
   sendT: { color: C.white, fontSize: 18 },
-  lock: { flexDirection: 'row', alignItems: 'center', gap: S.sm, padding: S.lg, backgroundColor: C.plumBg },
+  lock: { flexDirection: 'row', alignItems: 'center', gap: S.sm, paddingHorizontal: S.lg, paddingVertical: S.sm, backgroundColor: C.plumBg },
   lockT: { flex: 1, color: C.plum },
   lockB: { color: C.plum, fontWeight: '800' },
 });
