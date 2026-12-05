@@ -27,6 +27,9 @@ export default function Edit() {
   const { session, profile: p, photos, update, reload } = useAuth();
   const urls = useSignedUrls(photos.map((x) => x.path));
   const [height, setHeight] = useState(p?.height ?? 170);
+  // multi-select lists live locally so fast taps build on each other
+  const [langs, setLangs] = useState<string[]>(p?.langs ?? []);
+  const [tags, setTags] = useState<string[]>(p?.tags ?? []);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   if (!p || !session) return null;
@@ -124,11 +127,11 @@ export default function Edit() {
         </Section>
 
         <Section title={t.langs}>
-          <ChipMulti field="langs" value={p.langs} onChange={(v) => set({ langs: v })} />
+          <ChipMulti field="langs" value={langs} onChange={(v) => { setLangs(v); set({ langs: v }); }} />
         </Section>
 
-        <Section title={t.tags} hint={`${t.tagsMax} · ${p.tags.length}/${MAX_TAGS}`}>
-          <ChipMulti field="tags" value={p.tags} max={MAX_TAGS} onChange={(v) => set({ tags: v })} />
+        <Section title={t.tags} hint={`${t.tagsMax} · ${tags.length}/${MAX_TAGS}`}>
+          <ChipMulti field="tags" value={tags} max={MAX_TAGS} onChange={(v) => { setTags(v); set({ tags: v }); }} />
         </Section>
 
         <Section title={t.values}>
