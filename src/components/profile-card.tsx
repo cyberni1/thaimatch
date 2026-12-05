@@ -15,7 +15,7 @@ export function kmText(km: number | null, t: ReturnType<typeof useT>['t']): stri
 }
 
 // full-size card with photo pager; details below when `expanded`
-export function ProfileCard({ p, expanded = false }: { p: Card; expanded?: boolean }) {
+export function ProfileCard({ p, expanded = false, fill = false }: { p: Card; expanded?: boolean; fill?: boolean }) {
   const { t, lang } = useT();
   const urls = useSignedUrls(p.photos);
   const [i, setI] = useState(0);
@@ -30,8 +30,8 @@ export function ProfileCard({ p, expanded = false }: { p: Card; expanded?: boole
   ].filter(Boolean);
 
   return (
-    <View style={s.card}>
-      <View style={s.photoBox}>
+    <View style={[s.card, fill && { flex: 1 }]}>
+      <View style={[s.photoBox, fill && { flex: 1, aspectRatio: undefined }]}>
         {cur && urls[cur] ? <Image source={{ uri: urls[cur] }} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} /> : (
           <View style={[StyleSheet.absoluteFill, s.ph]}><Text style={s.phT}>{p.name[0]}</Text></View>
         )}
@@ -42,6 +42,7 @@ export function ProfileCard({ p, expanded = false }: { p: Card; expanded?: boole
             <Pressable style={[s.tap, { right: 0 }]} onPress={() => setI((v) => Math.min(n - 1, v + 1))} />
           </>
         )}
+        {p.super_me ? <View style={s.superB} pointerEvents="none"><Text style={s.superT}>★ {t.superMe}</Text></View> : null}
         <View style={s.shade} pointerEvents="none">
           <View style={s.nameRow}>
             <Text style={s.name}>{p.name}, {p.age}</Text>
@@ -77,6 +78,8 @@ const s = StyleSheet.create({
   name: { color: C.white, fontSize: 26, fontWeight: '800' },
   sub: { color: '#F5ECEF', fontSize: 14 },
   look: { alignSelf: 'flex-start', backgroundColor: C.red, borderRadius: R.pill, paddingHorizontal: 10, paddingVertical: 4, marginTop: 4 },
+  superB: { position: 'absolute', top: 22, left: 12, backgroundColor: C.blue, borderRadius: R.pill, paddingHorizontal: 12, paddingVertical: 6 },
+  superT: { color: C.white, fontSize: 14, fontWeight: '800' },
   lookT: { color: C.white, fontSize: 13, fontWeight: '700' },
   details: { padding: S.lg, gap: S.md },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: S.sm },

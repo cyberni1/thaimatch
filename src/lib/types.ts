@@ -27,7 +27,7 @@ export type Card = {
   rel: string | null; rel_imp: string | null; kids: string | null; want_kids: string | null;
   smoke: string | null; drink: string | null; langs: string[]; tags: string[];
   in_th: boolean; th_city: string | null; stay: string | null; verified: boolean; ui_lang: Lang;
-  active_recently: boolean; km: number | null; photos: string[];
+  active_recently: boolean; km: number | null; photos: string[]; super_me?: boolean;
 };
 
 export type MatchRow = {

@@ -12,6 +12,7 @@ export const C = {
   warnBg: '#FFF3D6',
   warn: '#8A5A00',
   green: '#1F9D55',
+  amber: '#E8A317',
 } as const;
 
 export const R = { sm: 10, md: 16, lg: 24, pill: 999 } as const;
