@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { GoogleWebButton } from '@/components/google-web-button';
 import { Btn, st } from '@/components/ui';
 import { C, R, S } from '@/constants/theme';
 import { useT } from '@/lib/i18n';
@@ -97,7 +98,9 @@ export default function Login() {
 
           {mode === 'start' && (
             <View style={s.stack}>
-              <Btn title={t.withGoogle} kind="secondary" onPress={google} busy={busy === 'google'} />
+              {Platform.OS === 'web'
+                ? <GoogleWebButton lang={lang} onError={setErr} />
+                : <Btn title={t.withGoogle} kind="secondary" onPress={google} busy={busy === 'google'} />}
               {apple && (
                 <AppleAuthentication.AppleAuthenticationButton
                   buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
