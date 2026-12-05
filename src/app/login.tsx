@@ -24,6 +24,14 @@ export default function Login() {
   const [err, setErr] = useState<string | null>(null);
   const [apple, setApple] = useState(false);
 
+  // email link on native: thaimatch://?code=… (web: detectSessionInUrl handles it)
+  const link = Linking.useLinkingURL();
+  useEffect(() => {
+    if (Platform.OS === 'web' || !link) return;
+    const c = new URL(link).searchParams.get('code');
+    if (c) supabase.auth.exchangeCodeForSession(c).then(({ error }) => { if (error) setErr(error.message); });
+  }, [link]);
+
   useEffect(() => {
     if (Platform.OS === 'ios') AppleAuthentication.isAvailableAsync().then(setApple).catch(() => setApple(false));
   }, []);
@@ -60,7 +68,7 @@ export default function Login() {
   const sendCode = () => run('email', async () => {
     const e = email.trim().toLowerCase();
     if (!EMAIL_RE.test(e)) throw new Error(t.errEmail);
-    const { error } = await supabase.auth.signInWithOtp({ email: e, options: { shouldCreateUser: true } });
+    const { error } = await supabase.auth.signInWithOtp({ email: e, options: { shouldCreateUser: true, emailRedirectTo: Linking.createURL('/') } });
     if (error) throw error;
     setEmail(e); setMode('code');
   });
