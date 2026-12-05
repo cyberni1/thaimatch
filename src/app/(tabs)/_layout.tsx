@@ -1,10 +1,10 @@
 import { Tabs } from 'expo-router/js-tabs';
-import { Text } from 'react-native';
+import { Text, type ColorValue } from 'react-native';
 
 import { C } from '@/constants/theme';
 import { useT } from '@/lib/i18n';
 
-const icon = (g: string) => function TabIcon({ color }: { color: string }) {
+const icon = (g: string) => function TabIcon({ color }: { color: ColorValue }) {
   return <Text style={{ color, fontSize: 22, lineHeight: 26 }}>{g}</Text>;
 };
 

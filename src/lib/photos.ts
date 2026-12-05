@@ -33,11 +33,11 @@ export function useSignedUrls(paths: string[]): Record<string, string> {
   useEffect(() => {
     let alive = true;
     const list = key ? key.split('|') : [];
-    if (!list.length) { setUrls({}); return; }
+    if (!list.length) return;
     signedUrls(list).then((u) => { if (alive) setUrls(u); }).catch(() => {});
     return () => { alive = false; };
   }, [key]);
-  return urls;
+  return key ? urls : {};
 }
 
 // upload a local image uri into <uid>/<random>.jpg

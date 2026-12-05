@@ -14,3 +14,10 @@ export function shortTime(iso: string, lang: 'th' | 'en', now = new Date()): str
   if (d.getTime() >= start - day) return lang === 'th' ? 'เมื่อวาน' : 'yesterday';
   return d.toLocaleDateString(lang === 'th' ? 'th-TH' : 'en-GB', { day: 'numeric', month: 'short' });
 }
+
+export function ageFrom(birthdate: string, now = new Date()): number {
+  const b = new Date(birthdate);
+  let a = now.getFullYear() - b.getFullYear();
+  if (now.getMonth() < b.getMonth() || (now.getMonth() === b.getMonth() && now.getDate() < b.getDate())) a--;
+  return a;
+}

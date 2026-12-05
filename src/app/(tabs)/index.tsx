@@ -21,17 +21,24 @@ export default function Discover() {
   const [deck, setDeck] = useState<Card[]>([]);
   const [loading, setLoading] = useState(true);
   const [match, setMatch] = useState<{ id: string; card: Card } | null>(null);
-  const pos = useRef(new Animated.ValueXY()).current;
+  const [pos] = useState(() => new Animated.ValueXY());
   const busy = useRef(false);
 
   const load = useCallback(async () => {
-    setLoading(true);
     const { data } = await supabase.rpc('discover', { lim: 20 });
     setDeck((data as Card[] | null) ?? []);
     setLoading(false);
   }, []);
 
-  useEffect(() => { load(); }, [load, loc.state]);
+  useEffect(() => {
+    let alive = true;
+    supabase.rpc('discover', { lim: 20 }).then(({ data }) => {
+      if (!alive) return;
+      setDeck((data as Card[] | null) ?? []);
+      setLoading(false);
+    });
+    return () => { alive = false; };
+  }, [loc.state]);
 
   const top = deck[0];
 
@@ -47,7 +54,12 @@ export default function Discover() {
     });
   }, [top, pos, width]);
 
-  const pan = useRef(PanResponder.create({
+  const decideRef = useRef(decide);
+  useEffect(() => { decideRef.current = decide; }, [decide]);
+
+  // handlers run on gestures, not during render; the ref keeps them on the latest `decide`
+  // eslint-disable-next-line react-hooks/refs
+  const [pan] = useState(() => PanResponder.create({
     onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > 8 && Math.abs(g.dx) > Math.abs(g.dy),
     onPanResponderMove: (_, g) => pos.setValue({ x: g.dx, y: g.dy * 0.2 }),
     onPanResponderRelease: (_, g) => {
@@ -55,9 +67,7 @@ export default function Discover() {
       else if (g.dx < -110) decideRef.current(false);
       else Animated.spring(pos, { toValue: { x: 0, y: 0 }, useNativeDriver: true }).start();
     },
-  })).current;
-  const decideRef = useRef(decide);
-  useEffect(() => { decideRef.current = decide; }, [decide]);
+  }));
 
   useEffect(() => {
     if (deck.length === 3) {
@@ -84,7 +94,7 @@ export default function Discover() {
       )}
       <View style={s.stage}>
         {loading && !deck.length ? <ActivityIndicator color={C.red} /> : !top ? (
-          <Empty title={t.none} sub={t.widen}><Btn title={t.reload} kind="secondary" onPress={load} /></Empty>
+          <Empty title={t.none} sub={t.widen}><Btn title={t.reload} kind="secondary" onPress={() => { setLoading(true); load(); }} /></Empty>
         ) : (
           <>
             {deck[1] ? <View style={[s.cardWrap, s.under]}><ProfileCard p={deck[1]} /></View> : null}
