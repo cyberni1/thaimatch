@@ -1,36 +1,70 @@
 {
   "expo": {
-    "name": "thaimatch-app",
-    "slug": "thaimatch-app",
+    "name": "ThaiMatch",
+    "slug": "thaimatch",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "thaimatchapp",
-    "userInterfaceStyle": "automatic",
+    "scheme": "thaimatch",
+    "userInterfaceStyle": "light",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "bundleIdentifier": "com.thaimatch.app",
+      "supportsTablet": false,
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "ThaiMatch uses the camera for selfie verification.",
+        "NSLocationWhenInUseUsageDescription": "ThaiMatch uses your approximate location to show people nearby.",
+        "NSPhotoLibraryUsageDescription": "ThaiMatch needs access to your photos for your profile pictures."
+      }
     },
     "android": {
+      "package": "com.thaimatch.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#FBF6EE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
+      "permissions": [
+        "CAMERA",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "output": "server",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
       "expo-router",
+      "expo-apple-authentication",
+      "expo-localization",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "ThaiMatch uses the camera for selfie verification.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "ThaiMatch uses your approximate location to show people nearby."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "ThaiMatch needs access to your photos for your profile pictures."
+        }
+      ],
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "backgroundColor": "#5E0132",
+          "image": "./assets/images/mark-white.png",
+          "imageWidth": 120
         }
       ]
     ],
