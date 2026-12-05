@@ -16,7 +16,7 @@ import type { Card } from '@/lib/types';
 export default function Discover() {
   const { t } = useT();
   const { photos } = useAuth();
-  const { width, height } = useWindowDimensions();
+  const { width } = useWindowDimensions();
   const loc = useLocation(true);
   const [deck, setDeck] = useState<Card[]>([]);
   const [loading, setLoading] = useState(true);
@@ -50,25 +50,24 @@ export default function Discover() {
     return () => clearTimeout(h);
   }, [note]);
 
-  const decide = useCallback(async (kind: 'no' | 'yes' | 'super') => {
+  const decide = useCallback(async (kind: 'no' | 'yes') => {
     if (!top || busy.current) return;
     busy.current = true;
-    const to = kind === 'super' ? { x: 0, y: -height * 1.2 } : { x: (kind === 'yes' ? 1 : -1) * width * 1.4, y: 0 };
+    const to = { x: (kind === 'yes' ? 1 : -1) * width * 1.4, y: 0 };
     Animated.timing(pos, { toValue: to, duration: 220, useNativeDriver: true }).start(async () => {
       setDeck((d) => d.slice(1));
       pos.setValue({ x: 0, y: 0 });
       busy.current = false;
-      const like = kind !== 'no';
-      const { data, error } = await supabase.rpc('swipe', { target_id: top.id, like_it: like, is_super: kind === 'super' });
+      const like = kind === 'yes';
+      const { data, error } = await supabase.rpc('swipe', { target_id: top.id, like_it: like });
       if (error) {
-        if (error.message.includes('super_limit')) setNote(t.superLimit);
         setDeck((d) => (d.some((x) => x.id === top.id) ? d : [top, ...d]));
         return;
       }
       done.current = [top, ...done.current].slice(0, 10);
       if (like && typeof data === 'string') setMatch({ id: data, card: top });
     });
-  }, [top, pos, width, height, t]);
+  }, [top, pos, width]);
 
   const rewind = useCallback(async () => {
     if (busy.current) return;
@@ -87,12 +86,11 @@ export default function Discover() {
   // handlers run on gestures, not during render; the ref keeps them on the latest `decide`
   // eslint-disable-next-line react-hooks/refs
   const [pan] = useState(() => PanResponder.create({
-    onMoveShouldSetPanResponder: (_, g) => (Math.abs(g.dx) > 8 && Math.abs(g.dx) > Math.abs(g.dy)) || (g.dy < -12 && -g.dy > Math.abs(g.dx)),
-    onPanResponderMove: (_, g) => pos.setValue({ x: g.dx, y: g.dy < 0 ? g.dy : g.dy * 0.2 }),
+    onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > 8 && Math.abs(g.dx) > Math.abs(g.dy),
+    onPanResponderMove: (_, g) => pos.setValue({ x: g.dx, y: g.dy * 0.2 }),
     onPanResponderRelease: (_, g) => {
       if (g.dx > 110) decideRef.current('yes');
       else if (g.dx < -110) decideRef.current('no');
-      else if (g.dy < -140) decideRef.current('super');
       else Animated.spring(pos, { toValue: { x: 0, y: 0 }, useNativeDriver: true }).start();
     },
   }));
@@ -109,7 +107,6 @@ export default function Discover() {
   const rotate = pos.x.interpolate({ inputRange: [-width, 0, width], outputRange: ['-12deg', '0deg', '12deg'] });
   const likeO = pos.x.interpolate({ inputRange: [0, 100], outputRange: [0, 1], extrapolate: 'clamp' });
   const nopeO = pos.x.interpolate({ inputRange: [-100, 0], outputRange: [1, 0], extrapolate: 'clamp' });
-  const superO = pos.y.interpolate({ inputRange: [-120, 0], outputRange: [1, 0], extrapolate: 'clamp' });
 
   return (
     <SafeAreaView style={st.screen} edges={['top']}>
@@ -133,7 +130,6 @@ export default function Discover() {
               </Pressable>
               <Animated.Text style={[s.stamp, s.like, { opacity: likeO }]}>LIKE</Animated.Text>
               <Animated.Text style={[s.stamp, s.nope, { opacity: nopeO }]}>NOPE</Animated.Text>
-              <Animated.Text style={[s.stamp, s.super, { opacity: superO }]}>SUPER</Animated.Text>
             </Animated.View>
           </>
         )}
@@ -142,7 +138,6 @@ export default function Discover() {
         <View style={s.actions}>
           <Pressable accessibilityLabel="Rewind" style={[s.act, s.actSm]} onPress={rewind}><Text style={[s.actSmT, { color: C.amber }]}>↺</Text></Pressable>
           <Pressable accessibilityLabel="Nope" style={[s.act, s.actNo]} onPress={() => decide('no')}><Text style={s.actNoT}>✕</Text></Pressable>
-          <Pressable accessibilityLabel="Super Like" style={[s.act, s.actSm]} onPress={() => decide('super')}><Text style={[s.actSmT, { color: C.blue }]}>★</Text></Pressable>
           <Pressable accessibilityLabel="Like" style={[s.act, s.actYes]} onPress={() => decide('yes')}>
             <Image source={require('@/assets/images/mark-glossy.png')} style={{ width: 40, height: 40 }} contentFit="contain" />
           </Pressable>
@@ -181,8 +176,7 @@ const s = StyleSheet.create({
   stamp: { position: 'absolute', top: 40, fontSize: 36, fontWeight: '900', borderWidth: 4, borderRadius: 8, paddingHorizontal: 10, overflow: 'hidden' },
   like: { left: 24, color: C.green, borderColor: C.green, transform: [{ rotate: '-14deg' }] },
   nope: { right: 24, color: C.redDark, borderColor: C.redDark, transform: [{ rotate: '14deg' }] },
-  super: { alignSelf: 'center', left: '30%', bottom: 140, top: undefined, color: C.blue, borderColor: C.blue, transform: [{ rotate: '-8deg' }] },
-  actions: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: S.md, paddingBottom: S.lg },
+  actions: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: S.xl, paddingBottom: S.lg },
   actSm: { width: 46, height: 46, borderRadius: 23 },
   actSmT: { fontSize: 22, fontWeight: '800' },
   note: { position: 'absolute', left: S.xl, right: S.xl, bottom: 110, backgroundColor: 'rgba(30,18,22,0.92)', borderRadius: R.md, padding: S.md },

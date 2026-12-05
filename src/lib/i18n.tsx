@@ -28,7 +28,7 @@ const en = {
   // discover
   none: 'No new profiles nearby', widen: 'Widen age or distance in your profile.', reload: 'Reload',
   itsMatch: "It's a match!", liked: (n: string) => `You and ${n} liked each other.`, write: 'Send a message', keep: 'Not now',
-  superMe: 'Super Liked you', superLimit: 'You used your 3 Super Likes for today.', rewindNo: 'Nothing to undo.',
+  rewindNo: 'Nothing to undo.',
   away: 'away', km: (k: number) => `${k} km`, lt1: '< 1 km', cm: (h: number) => `${h} cm`,
   needPhoto: 'Add a photo so others can see you.', addPhoto: 'Add photo',
   // matches
@@ -96,7 +96,7 @@ const th: Dict = {
   discover: 'ค้นหา', matches: 'แมตช์', radar: 'ใกล้ฉัน', profile: 'โปรไฟล์',
   none: 'ไม่มีโปรไฟล์ใหม่ใกล้คุณ', widen: 'ลองขยายช่วงอายุหรือระยะทางในโปรไฟล์', reload: 'โหลดใหม่',
   itsMatch: 'แมตช์แล้ว!', liked: (n) => `คุณกับ ${n} กดถูกใจกันและกัน`, write: 'ส่งข้อความ', keep: 'ไว้ทีหลัง',
-  superMe: 'ซูเปอร์ไลก์คุณ', superLimit: 'วันนี้คุณใช้ซูเปอร์ไลก์ครบ 3 ครั้งแล้ว', rewindNo: 'ไม่มีอะไรให้ย้อนกลับ',
+  rewindNo: 'ไม่มีอะไรให้ย้อนกลับ',
   away: '', km: (k) => `${k} กม.`, lt1: '< 1 กม.', cm: (h) => `${h} ซม.`,
   needPhoto: 'เพิ่มรูปเพื่อให้คนอื่นเห็นคุณ', addPhoto: 'เพิ่มรูป',
   all: 'ทั้งหมด', fav: 'รายการโปรด', noGr: 'ยังไม่ให้ระดับ', cnt: (n) => `${n} แมตช์`,
