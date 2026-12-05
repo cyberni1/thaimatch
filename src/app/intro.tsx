@@ -8,7 +8,11 @@ import { C, R, S } from '@/constants/theme';
 import { useT } from '@/lib/i18n';
 import { useFinishIntro } from './_layout';
 
-const ICONS = ['💞', '🌐', '⭐', '📡', '✅'];
+const ART = [
+  require('@/assets/images/ui/intro-match.png'), require('@/assets/images/ui/intro-translate.png'),
+  require('@/assets/images/ui/intro-grades.png'), require('@/assets/images/ui/empty-nearby.png'),
+  require('@/assets/images/ui/verified.png'),
+];
 
 export default function Intro() {
   const { t, lang, setLang } = useT();
@@ -62,7 +66,7 @@ export default function Intro() {
         onMomentumScrollEnd={(e) => setI(Math.round(e.nativeEvent.contentOffset.x / width))}
         renderItem={({ item, index }) => (
           <View style={[s.slide, { width }]}>
-            <View style={s.art}><Text style={{ fontSize: 88 }}>{ICONS[index]}</Text></View>
+            <View style={s.art}><Image source={ART[index]} style={{ width: 200, height: 200 }} contentFit="contain" /></View>
             <Text style={s.h}>{item[0]}</Text>
             <Text style={s.p}>{item[1]}</Text>
           </View>
@@ -88,7 +92,7 @@ const s = StyleSheet.create({
   lbT: { fontWeight: '700', color: C.plum, fontSize: 13 },
   skip: { color: C.sub, fontSize: 16, fontWeight: '600' },
   slide: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: S.xxl, gap: S.lg },
-  art: { width: 220, height: 220, borderRadius: 110, backgroundColor: C.plumBg, alignItems: 'center', justifyContent: 'center', marginBottom: S.xl },
+  art: { width: 220, height: 220, borderRadius: 110, alignItems: 'center', justifyContent: 'center', marginBottom: S.xl },
   h: { fontSize: 26, fontWeight: '800', color: C.ink, textAlign: 'center' },
   p: { fontSize: 17, color: C.sub, textAlign: 'center', lineHeight: 24 },
   dots: { flexDirection: 'row', justifyContent: 'center', gap: 8, marginBottom: S.xl },
