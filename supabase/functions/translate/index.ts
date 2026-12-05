@@ -60,7 +60,7 @@ Deno.serve(async (req) => {
     return json({ ok: true });
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) return json({ error: 'rate_limited' }, 429);
-    if (e instanceof Anthropic.APIError) return json({ error: `claude ${e.status}` }, 502);
+    if (e instanceof Anthropic.APIError) { console.error('claude error', e.status, e.message); return json({ error: `claude ${e.status}` }, 502); }
     if (e instanceof SyntaxError) return json({ skipped: 'bad_json' });
     throw e;
   }
