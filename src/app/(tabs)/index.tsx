@@ -46,9 +46,15 @@ export default function Discover() {
   const [note, setNote] = useState<string | null>(null);
   useEffect(() => {
     if (!note) return;
-    const h = setTimeout(() => setNote(null), 2500);
+    const h = setTimeout(() => setNote(null), 3500);
     return () => clearTimeout(h);
   }, [note]);
+
+  // tell once per session when the deck moves past the user's radius
+  const widened = useRef(false);
+  useEffect(() => {
+    if (top?.beyond && !widened.current) { widened.current = true; setNote(t.wider); }
+  }, [top, t]);
 
   const decide = useCallback(async (kind: 'no' | 'yes') => {
     if (!top || busy.current) return;
@@ -179,7 +185,7 @@ const s = StyleSheet.create({
   actions: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: S.xl, paddingBottom: S.lg },
   actSm: { width: 46, height: 46, borderRadius: 23 },
   actSmT: { fontSize: 22, fontWeight: '800' },
-  note: { position: 'absolute', left: S.xl, right: S.xl, bottom: 110, backgroundColor: 'rgba(30,18,22,0.92)', borderRadius: R.md, padding: S.md },
+  note: { position: 'absolute', left: S.xl, right: S.xl, top: 90, backgroundColor: 'rgba(30,18,22,0.92)', borderRadius: R.md, padding: S.md },
   noteT: { color: C.white, fontSize: 15, textAlign: 'center' },
   act: { alignItems: 'center', justifyContent: 'center', backgroundColor: C.white, borderWidth: 1, borderColor: C.line, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
   actNo: { width: 64, height: 64, borderRadius: 32 },
