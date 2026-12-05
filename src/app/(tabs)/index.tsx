@@ -127,7 +127,9 @@ export default function Discover() {
             const id = match?.id; setMatch(null);
             if (id) router.push({ pathname: '/chat/[id]', params: { id } });
           }} />
-          <Btn style={{ alignSelf: 'stretch' }} kind="ghost" title={t.keep} onPress={() => setMatch(null)} />
+          <Pressable accessibilityRole="button" style={({ pressed }) => [s.mLater, pressed && { opacity: 0.7 }]} onPress={() => setMatch(null)}>
+            <Text style={s.mLaterT}>{t.keep}</Text>
+          </Pressable>
         </View>
       </Modal>
     </SafeAreaView>
@@ -155,4 +157,6 @@ const s = StyleSheet.create({
   mWrap: { flex: 1, backgroundColor: 'rgba(94,1,50,0.94)', alignItems: 'center', justifyContent: 'center', padding: S.xxl, gap: S.lg },
   mT: { color: C.white, fontSize: 34, fontWeight: '900' },
   mS: { color: '#F3D3E1', fontSize: 17, textAlign: 'center', marginBottom: S.lg },
+  mLater: { alignSelf: 'stretch', minHeight: 52, borderRadius: 999, borderWidth: 2, borderColor: 'rgba(255,255,255,0.85)', alignItems: 'center', justifyContent: 'center' },
+  mLaterT: { color: C.white, fontSize: 17, fontWeight: '700' },
 });
