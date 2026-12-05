@@ -12,7 +12,8 @@ export const supabase = createClient(url, key, {
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: Platform.OS === 'web',
-    flowType: 'pkce',
+    // web: implicit, so the email link works in whatever browser the mail app opens
+    flowType: Platform.OS === 'web' ? 'implicit' : 'pkce',
   },
 });
 

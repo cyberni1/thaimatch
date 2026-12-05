@@ -54,7 +54,7 @@ export default function Radar() {
         </View>
 
         {loc.state !== 'granted' ? (
-          <Empty title={t.rNoLoc}><Btn title={t.rAllow} onPress={loc.ask} /></Empty>
+          <Empty title={t.rNoLoc} sub={loc.state === 'denied' ? t.locHelp : undefined}><Btn title={t.rAllow} onPress={loc.ask} /></Empty>
         ) : !visible ? (
           <Empty title={t.rHidden} />
         ) : (

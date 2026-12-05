@@ -48,7 +48,7 @@ const en = {
   rTitle: 'People near you', rCount: (n: number, k: number) => `${n} ${n === 1 ? 'person' : 'people'} within ${k} km`,
   rPriv: 'Distances are rounded and positions on the radar are shifted. Your exact location is never shown.',
   rVis: 'Show me on the radar', rHidden: "You're invisible. While hidden, you can't see others either.",
-  rNone: 'Nobody in this range right now.', rNoLoc: 'Allow location access to see who is nearby.', rAllow: 'Allow location',
+  rNone: 'Nobody in this range right now.', rNoLoc: 'Allow location access to see who is nearby.', rAllow: 'Allow location', locHelp: 'Nothing happens? iPhone: Settings → Privacy & Security → Location Services → turn on, then Safari Websites → While Using. Android: tap the lock icon next to the address → Location → Allow. Then reload the page.',
   like: 'Like', close: 'Close', online: 'active today',
   // profile
   edit: 'Edit profile', preview: 'Preview', complete: (n: number) => `Profile ${n}% complete`,
@@ -112,7 +112,7 @@ const th: Dict = {
   rTitle: 'คนใกล้คุณ', rCount: (n, k) => `${n} คนในระยะ ${k} กม.`,
   rPriv: 'ระยะทางถูกปัดเศษ และตำแหน่งบนเรดาร์ถูกเลื่อน ไม่มีใครเห็นตำแหน่งจริงของคุณ',
   rVis: 'แสดงฉันบนเรดาร์', rHidden: 'คุณซ่อนตัวอยู่ ระหว่างซ่อนตัวจะไม่เห็นคนอื่นเช่นกัน',
-  rNone: 'ตอนนี้ไม่มีใครในระยะนี้', rNoLoc: 'อนุญาตให้เข้าถึงตำแหน่งเพื่อดูว่าใครอยู่ใกล้', rAllow: 'อนุญาตตำแหน่ง',
+  rNone: 'ตอนนี้ไม่มีใครในระยะนี้', rNoLoc: 'อนุญาตให้เข้าถึงตำแหน่งเพื่อดูว่าใครอยู่ใกล้', rAllow: 'อนุญาตตำแหน่ง', locHelp: 'กดแล้วไม่มีอะไรเกิดขึ้น? iPhone: การตั้งค่า → ความเป็นส่วนตัวและความปลอดภัย → บริการหาตำแหน่ง → เปิด แล้วเลือก เว็บไซต์ Safari → ขณะใช้งาน Android: แตะไอคอนแม่กุญแจข้างที่อยู่เว็บ → ตำแหน่ง → อนุญาต จากนั้นโหลดหน้าใหม่',
   like: 'ถูกใจ', close: 'ปิด', online: 'ใช้งานวันนี้',
   edit: 'แก้ไขโปรไฟล์', preview: 'ดูตัวอย่าง', complete: (n) => `โปรไฟล์สมบูรณ์ ${n}%`,
   tipPhotos: 'เพิ่มรูปอย่างน้อย 3 รูป', tipJob: 'เลือกอาชีพ', tipTags: 'เลือกความสนใจอย่างน้อย 3 อย่าง', tipVer: 'ยืนยันตัวตนด้วยเซลฟี่', tipNat: 'เลือกสัญชาติ',
