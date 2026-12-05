@@ -38,11 +38,11 @@ Deno.serve(async (req) => {
 
   const client = new Anthropic();
   try {
-    const res = await client.beta.messages.create({
-      model: 'claude-opus-5-5',
+    // cheapest current model; thinking off, translation needs no reasoning
+    const res = await client.messages.create({
+      model: 'claude-haiku-5-5',
       max_tokens: 4000,
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
+      thinking: { type: 'disabled' },
       output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
       system: SYSTEM,
       messages: [{ role: 'user', content: msg.body }],
