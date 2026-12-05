@@ -94,7 +94,7 @@ export default function Discover() {
       )}
       <View style={s.stage}>
         {loading && !deck.length ? <ActivityIndicator color={C.red} /> : !top ? (
-          <Empty title={t.none} sub={t.widen}><Btn title={t.reload} kind="secondary" onPress={() => { setLoading(true); load(); }} /></Empty>
+          <Empty img={require('@/assets/images/ui/empty-discover.png')} title={t.none} sub={t.widen}><Btn title={t.reload} kind="secondary" onPress={() => { setLoading(true); load(); }} /></Empty>
         ) : (
           <>
             {deck[1] ? <View style={[s.cardWrap, s.under]}><ProfileCard p={deck[1]} /></View> : null}

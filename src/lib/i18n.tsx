@@ -70,7 +70,7 @@ const en = {
   poses: ['Thumbs up 👍', 'Peace sign ✌️', 'Hand on your cheek 🤚', 'Point at the camera 👉'],
   cons: 'I agree that my selfie is used for face matching. It is deleted after 30 days; only the result is kept.',
   take: 'Take photo', checking: 'Uploading …', done: 'Done', camDenied: 'Camera access is needed for verification.', camAllow: 'Allow camera',
-  vSent: 'Thanks! We are checking your selfie.',
+  vSentT: 'Selfie sent', vSent: 'Thanks! We are checking your selfie.',
   L: { th: 'ไทย', en: 'English' } as Record<Lang, string>,
 };
 
@@ -132,7 +132,7 @@ const th: Dict = {
   poses: ['ยกนิ้วโป้ง 👍', 'ชูสองนิ้ว ✌️', 'เอามือแตะแก้ม 🤚', 'ชี้ไปที่กล้อง 👉'],
   cons: 'ฉันยินยอมให้ใช้เซลฟี่เพื่อเทียบใบหน้า รูปจะถูกลบภายใน 30 วัน เก็บไว้เฉพาะผลลัพธ์',
   take: 'ถ่ายรูป', checking: 'กำลังอัปโหลด …', done: 'เสร็จ', camDenied: 'ต้องใช้กล้องเพื่อยืนยันตัวตน', camAllow: 'อนุญาตกล้อง',
-  vSent: 'ขอบคุณ! เรากำลังตรวจสอบเซลฟี่ของคุณ',
+  vSentT: 'ส่งเซลฟี่แล้ว', vSent: 'ขอบคุณ! เรากำลังตรวจสอบเซลฟี่ของคุณ',
   L: { th: 'ไทย', en: 'English' },
 };
 

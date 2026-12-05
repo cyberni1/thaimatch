@@ -48,7 +48,7 @@ export default function Verify() {
         <Pressable hitSlop={12} onPress={() => router.back()}><Text style={s.close}>{t.close}</Text></Pressable>
       </View>
       {done ? (
-        <Empty title="✓" sub={t.vSent}><Btn title={t.done} onPress={() => router.back()} /></Empty>
+        <Empty img={require('@/assets/images/ui/verified.png')} title={t.vSentT} sub={t.vSent}><Btn title={t.done} onPress={() => router.back()} /></Empty>
       ) : !perm ? null : !perm.granted ? (
         <Empty title={t.camDenied}><Btn title={t.camAllow} onPress={requestPerm} /></Empty>
       ) : (

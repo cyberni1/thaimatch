@@ -51,7 +51,7 @@ export default function Matches() {
         keyExtractor={(r) => r.match_id}
         refreshControl={<RefreshControl refreshing={loading} onRefresh={load} tintColor={C.red} />}
         contentContainerStyle={list.length ? { padding: S.lg, gap: S.sm } : { flexGrow: 1 }}
-        ListEmptyComponent={loading ? undefined : <Empty title={rows.length ? t.noneF : t.noMatches} />}
+        ListEmptyComponent={loading ? undefined : <Empty img={require('@/assets/images/ui/empty-matches.png')} title={rows.length ? t.noneF : t.noMatches} />}
         renderItem={({ item: r }) => {
           const ph = r.profile.photos[0];
           const preview = r.last ? (r.last.sender === me ? t.you : '') + r.last.body : t.newM;

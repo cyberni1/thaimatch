@@ -120,9 +120,10 @@ export function Avatar({ uri, size = 48, name }: { uri?: string; size?: number; 
   );
 }
 
-export function Empty({ title, sub, children }: { title: string; sub?: string; children?: ReactNode }) {
+export function Empty({ title, sub, img, children }: { title: string; sub?: string; img?: number; children?: ReactNode }) {
   return (
     <View style={st.empty}>
+      {img ? <Image source={img} style={{ width: 150, height: 150 }} contentFit="contain" /> : null}
       <Text style={st.emptyT}>{title}</Text>
       {sub ? <Text style={st.emptyS}>{sub}</Text> : null}
       {children}
