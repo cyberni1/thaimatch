@@ -29,7 +29,10 @@ export const OPT = {
   want_kids: { yes: ['Yes', 'อยาก'], no: ['No', 'ไม่อยาก'], maybe: ['Maybe', 'อาจจะ'] },
   smoke: { no: ['Never', 'ไม่สูบ'], some: ['Sometimes', 'บางครั้ง'], yes: ['Yes', 'สูบ'] },
   drink: { no: ['Never', 'ไม่ดื่ม'], social: ['Socially', 'ดื่มบ้าง'], often: ['Often', 'ดื่มบ่อย'] },
-  stay: { live: ['I live here', 'อาศัยอยู่ที่นี่'], lt1: ['Under 1 month', 'ไม่ถึง 1 เดือน'], m13: ['1–3 months', '1–3 เดือน'], m3: ['3+ months', 'มากกว่า 3 เดือน'] },
+  stay: {
+    live: ['I live in Thailand', 'อาศัยอยู่ในไทย'], holiday: ['On holiday', 'มาเที่ยว'], long: ['Long stay (months)', 'อยู่ยาวหลายเดือน'],
+    work: ['Here for work', 'มาทำงาน'], away: ['Not in Thailand now', 'ตอนนี้ไม่ได้อยู่ไทย'],
+  },
   langs: { th: ['Thai', 'ไทย'], en: ['English', 'อังกฤษ'], de: ['German', 'เยอรมัน'], zh: ['Chinese', 'จีน'], ru: ['Russian', 'รัสเซีย'], fr: ['French', 'ฝรั่งเศส'] },
   tags: {
     travel: ['Travel', 'ท่องเที่ยว'], cook: ['Cooking', 'ทำอาหาร'], photo: ['Photography', 'ถ่ายรูป'], beach: ['Beach', 'ชายหาด'],
@@ -52,4 +55,9 @@ export function optLabel(field: OptField, key: string | null | undefined, lang: 
   const d = OPT[field] as Dict;
   const p = d[key];
   return p ? p[lang === 'th' ? 1 : 0] : '';
+}
+
+// one choice sets both columns: in_th is true for every option except 'away'
+export function stayPatch(v: string | null): { stay: string | null; in_th: boolean } {
+  return { stay: v, in_th: v !== null && v !== 'away' };
 }

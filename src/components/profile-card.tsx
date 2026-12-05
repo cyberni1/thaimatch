@@ -21,7 +21,7 @@ export function ProfileCard({ p, expanded = false }: { p: Card; expanded?: boole
   const [i, setI] = useState(0);
   const n = p.photos.length;
   const cur = p.photos[Math.min(i, Math.max(n - 1, 0))];
-  const where = [optLabel('nat', p.nat, lang), p.in_th && p.th_city ? `${t.currently} ${optLabel('th_city', p.th_city, lang) || p.th_city}` : '']
+  const where = [optLabel('nat', p.nat, lang), p.in_th && p.th_city ? `${t.currently} ${optLabel('th_city', p.th_city, lang) || p.th_city}` : '', p.stay && p.stay !== 'away' ? optLabel('stay', p.stay, lang) : '']
     .filter(Boolean).join(' · ');
   const facts = [
     p.height ? t.cm(p.height) : '', optLabel('job', p.job, lang), optLabel('edu', p.edu, lang), optLabel('rel', p.rel, lang),

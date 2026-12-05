@@ -6,7 +6,7 @@ import { ageFrom, daysIn, isAdult } from '@/lib/date';
 import { detectLang, DICTS } from '@/lib/i18n';
 import { filterMatches } from '@/lib/matches';
 import { isMoneyText } from '@/lib/money';
-import { OPT, optLabel } from '@/lib/options';
+import { OPT, optLabel, stayPatch } from '@/lib/options';
 import { radarPos } from '@/lib/radar';
 import { profileScore } from '@/lib/score';
 import type { MatchRow } from '@/lib/types';
@@ -120,5 +120,14 @@ describe('match filter', () => {
     expect(filterMatches(rows, 1).map((r) => r.match_id)).toEqual(['d', 'a']);
     expect(filterMatches(rows, 'none').map((r) => r.match_id)).toEqual(['b']);
     expect(filterMatches(rows, 'fav').map((r) => r.match_id)).toEqual(['b', 'd']);
+  });
+});
+
+describe('stayPatch', () => {
+  it('holiday/live/work count as in Thailand, away and none do not', () => {
+    expect(stayPatch('holiday')).toEqual({ stay: 'holiday', in_th: true });
+    expect(stayPatch('live').in_th).toBe(true);
+    expect(stayPatch('away')).toEqual({ stay: 'away', in_th: false });
+    expect(stayPatch(null)).toEqual({ stay: null, in_th: false });
   });
 });

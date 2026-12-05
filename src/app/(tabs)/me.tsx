@@ -27,7 +27,7 @@ export default function Me() {
 
   const age = ageFrom(p.birthdate);
   const sc = profileScore(p, photos.length);
-  const where = [optLabel('nat', p.nat, lang), p.in_th && p.th_city ? `${t.currently} ${optLabel('th_city', p.th_city, lang)}` : ''].filter(Boolean).join(' · ');
+  const where = [optLabel('nat', p.nat, lang), p.in_th && p.th_city ? `${t.currently} ${optLabel('th_city', p.th_city, lang)}` : '', p.stay && p.stay !== 'away' ? optLabel('stay', p.stay, lang) : ''].filter(Boolean).join(' · ');
 
   const del = () => Alert.alert(t.del, t.delQ, [
     { text: t.cancel, style: 'cancel' },

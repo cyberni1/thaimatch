@@ -7,7 +7,7 @@ import { C, S } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { daysIn, isAdult } from '@/lib/date';
 import { useT } from '@/lib/i18n';
-import { OPT, optLabel } from '@/lib/options';
+import { OPT, optLabel, stayPatch } from '@/lib/options';
 import { supabase } from '@/lib/supabase';
 import type { Gender } from '@/lib/types';
 
@@ -27,6 +27,7 @@ export default function Setup() {
   const [d, setD] = useState<number | null>(null);
   const [gender, setGender] = useState<Gender | null>(null);
   const [showMe, setShowMe] = useState<Gender[]>([]);
+  const [stay, setStay] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
@@ -41,7 +42,7 @@ export default function Setup() {
     const birthdate = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
     const { error } = await supabase.from('profiles').insert({
       id: session.user.id, name: name.trim().slice(0, 30), birthdate, gender, show_me: showMe, ui_lang: lang,
-      nat: lang === 'th' ? 'th' : null, langs: lang === 'th' ? ['th'] : ['en'],
+      nat: lang === 'th' ? 'th' : null, langs: lang === 'th' ? ['th'] : ['en'], ...stayPatch(stay),
     });
     setBusy(false);
     if (error) { setErr(error.message); return; }
@@ -92,6 +93,7 @@ export default function Setup() {
               })}
             </View>
           </Field>
+          <Field label={t.stay}><ChipSelect field="stay" value={stay} onChange={setStay} /></Field>
         </Section>
         {err ? <Text style={s.err}>{err}</Text> : null}
         <Btn title={t.create} onPress={create} disabled={!ok} busy={busy} />

@@ -7,11 +7,11 @@ import { useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ChipMulti, ChipSelect, Field, Section, ToggleRow, st } from '@/components/ui';
+import { ChipMulti, ChipSelect, Field, Section, st } from '@/components/ui';
 import { C, R, S } from '@/constants/theme';
 import { useAuth, type Photo } from '@/lib/auth';
 import { useT } from '@/lib/i18n';
-import { MAX_PHOTOS, MAX_TAGS } from '@/lib/options';
+import { MAX_PHOTOS, MAX_TAGS, stayPatch } from '@/lib/options';
 import { uploadImage, useSignedUrls } from '@/lib/photos';
 import { supabase } from '@/lib/supabase';
 import type { Gender, ProfileUpdate } from '@/lib/types';
@@ -117,13 +117,8 @@ export default function Edit() {
         </Section>
 
         <Section title={t.where}>
-          <ToggleRow label={t.inTh} value={p.in_th} onChange={(v) => set({ in_th: v })} />
-          {p.in_th && (
-            <>
-              <ChipSelect field="th_city" value={p.th_city} onChange={(v) => set({ th_city: v })} />
-              <Field label={t.stay}><ChipSelect field="stay" value={p.stay} onChange={(v) => set({ stay: v })} /></Field>
-            </>
-          )}
+          <Field label={t.stay}><ChipSelect field="stay" value={p.stay} onChange={(v) => set(stayPatch(v))} /></Field>
+          {p.in_th && <ChipSelect field="th_city" value={p.th_city} onChange={(v) => set({ th_city: v })} />}
         </Section>
 
         <Section title={t.langs}>
