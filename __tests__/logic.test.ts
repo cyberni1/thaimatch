@@ -7,6 +7,7 @@ import { detectLang, DICTS } from '@/lib/i18n';
 import { filterMatches } from '@/lib/matches';
 import { isMoneyText } from '@/lib/money';
 import { OPT, optLabel, stayPatch } from '@/lib/options';
+import { LEGAL } from '@/lib/legal';
 import { radarPos } from '@/lib/radar';
 import { profileScore } from '@/lib/score';
 import type { MatchRow } from '@/lib/types';
@@ -129,5 +130,15 @@ describe('stayPatch', () => {
     expect(stayPatch('live').in_th).toBe(true);
     expect(stayPatch('away')).toEqual({ stay: 'away', in_th: false });
     expect(stayPatch(null)).toEqual({ stay: null, in_th: false });
+  });
+});
+
+describe('legal texts', () => {
+
+  it('EN and TH have the same number of sections and no empty text', () => {
+    for (const doc of ['privacy', 'terms'] as const) {
+      expect(LEGAL[doc].th.sections.length).toBe(LEGAL[doc].en.sections.length);
+      for (const l of ['en', 'th'] as const) for (const [h, b] of LEGAL[doc][l].sections) expect(h.length && b.length).toBeTruthy();
+    }
   });
 });

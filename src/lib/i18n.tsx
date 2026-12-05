@@ -18,7 +18,7 @@ const en = {
   // login
   loginTitle: 'Sign in', withGoogle: 'Continue with Google', withApple: 'Continue with Apple', withEmail: 'Continue with email',
   email: 'Email address', sendCode: 'Send code', codeSent: (e: string) => `Enter the 6-digit code we sent to ${e} – or tap the link in the email.`, code: 'Code',
-  verifyCode: 'Sign in', back: 'Back', terms: 'By continuing you confirm you are 18 or older.',
+  verifyCode: 'Sign in', back: 'Back', terms: 'By continuing you confirm you are 18 or older and accept our', termsL: 'Terms', privacyL: 'Privacy Policy', and: 'and',
   errGeneric: 'Something went wrong. Please try again.', errEmail: 'Please enter a valid email address.',
   // setup
   setupTitle: 'Create your profile', name: 'First name', birth: 'Date of birth', year: 'Year', month: 'Month', day: 'Day',
@@ -88,7 +88,7 @@ const th: Dict = {
   ],
   loginTitle: 'เข้าสู่ระบบ', withGoogle: 'ดำเนินการต่อด้วย Google', withApple: 'ดำเนินการต่อด้วย Apple', withEmail: 'ดำเนินการต่อด้วยอีเมล',
   email: 'อีเมล', sendCode: 'ส่งรหัส', codeSent: (e) => `ใส่รหัส 6 หลักที่เราส่งไปที่ ${e} หรือแตะลิงก์ในอีเมล`, code: 'รหัส',
-  verifyCode: 'เข้าสู่ระบบ', back: 'กลับ', terms: 'การดำเนินการต่อถือว่าคุณยืนยันว่ามีอายุ 18 ปีขึ้นไป',
+  verifyCode: 'เข้าสู่ระบบ', back: 'กลับ', terms: 'การดำเนินการต่อถือว่าคุณยืนยันว่ามีอายุ 18 ปีขึ้นไปและยอมรับ', termsL: 'ข้อกำหนดการใช้งาน', privacyL: 'นโยบายความเป็นส่วนตัว', and: 'และ',
   errGeneric: 'เกิดข้อผิดพลาด กรุณาลองอีกครั้ง', errEmail: 'กรุณากรอกอีเมลให้ถูกต้อง',
   setupTitle: 'สร้างโปรไฟล์', name: 'ชื่อ', birth: 'วันเกิด', year: 'ปี', month: 'เดือน', day: 'วัน',
   mustBe18: 'คุณต้องมีอายุอย่างน้อย 18 ปี', create: 'สร้างโปรไฟล์', needName: 'กรุณากรอกชื่อ',

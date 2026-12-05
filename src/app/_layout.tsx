@@ -41,6 +41,7 @@ function Nav() {
     <IntroCtx.Provider value={finishIntro}>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.cream } }}>
+        <Stack.Screen name="legal/[doc]" />
         <Stack.Protected guard={!introSeen}>
           <Stack.Screen name="intro" />
         </Stack.Protected>

@@ -1,6 +1,7 @@
 import * as AppleAuthentication from 'expo-apple-authentication';
 import { Image } from 'expo-image';
 import * as Linking from 'expo-linking';
+import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -133,13 +134,17 @@ export default function Login() {
 
           {err ? <Text style={s.err}>{err}</Text> : null}
         </View>
-        <Text style={s.terms}>{t.terms}</Text>
+        <Text style={s.terms}>
+          {t.terms} <Text style={s.link} onPress={() => router.push('/legal/terms')}>{t.termsL}</Text> {t.and}{' '}
+          <Text style={s.link} onPress={() => router.push('/legal/privacy')}>{t.privacyL}</Text>.
+        </Text>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
 
 const s = StyleSheet.create({
+  link: { color: C.plum, textDecorationLine: 'underline' },
   top: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: S.xl, paddingTop: S.sm },
   lang: { flexDirection: 'row', backgroundColor: C.plumBg, borderRadius: R.pill, padding: 3 },
   lb: { paddingHorizontal: 14, paddingVertical: 6, borderRadius: R.pill },

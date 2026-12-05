@@ -112,6 +112,10 @@ export default function Me() {
           <ToggleRow label={t.pause} hint={t.pauseHint} value={p.paused} onChange={(v) => update({ paused: v })} />
           <Btn kind="secondary" title={t.logout} onPress={signOut} />
           <Pressable onPress={del}><Text style={s.del}>{t.del}</Text></Pressable>
+          <View style={{ flexDirection: 'row', justifyContent: 'center', gap: S.lg }}>
+            <Pressable onPress={() => router.push('/legal/privacy')}><Text style={s.legal}>{t.privacyL}</Text></Pressable>
+            <Pressable onPress={() => router.push('/legal/terms')}><Text style={s.legal}>{t.termsL}</Text></Pressable>
+          </View>
         </Section>
       </ScrollView>
     </SafeAreaView>
@@ -131,5 +135,6 @@ const s = StyleSheet.create({
   tips: { color: C.sub, fontSize: 13 },
   ok: { color: C.green, fontWeight: '600' },
   body: { color: C.ink, fontSize: 15, lineHeight: 21 },
+  legal: { color: C.sub, fontSize: 13, textDecorationLine: 'underline' },
   del: { color: C.redDark, textAlign: 'center', paddingVertical: S.sm, fontWeight: '600' },
 });
