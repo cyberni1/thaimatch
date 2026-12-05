@@ -54,7 +54,9 @@ export default function Matches() {
         ListEmptyComponent={loading ? undefined : <Empty img={require('@/assets/images/ui/empty-matches.png')} title={rows.length ? t.noneF : t.noMatches} />}
         renderItem={({ item: r }) => {
           const ph = r.profile.photos[0];
-          const preview = r.last ? (r.last.sender === me ? t.you : '') + r.last.body : t.newM;
+          // show the partner's last message in my language when a translation exists
+          const lastText = r.last ? (r.last.sender !== me && r.last.translations?.[lang]) || r.last.body : '';
+          const preview = r.last ? (r.last.sender === me ? t.you : '') + lastText : t.newM;
           return (
             <Pressable style={s.row} onPress={() => router.push({ pathname: '/chat/[id]', params: { id: r.match_id } })}>
               <Avatar uri={ph ? urls[ph] : undefined} name={r.profile.name} size={56} />

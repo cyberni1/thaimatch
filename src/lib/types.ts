@@ -37,7 +37,7 @@ export type MatchRow = {
   grade: 1 | 2 | 3 | null;
   favorite: boolean;
   note: string | null;
-  last: { body: string; sender: string; created_at: string } | null;
+  last: { body: string; sender: string; created_at: string; translations?: { th?: string; en?: string } } | null;
   unread: number;
 };
 
